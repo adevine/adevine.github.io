@@ -1,20 +1,220 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Devine Violins</title>
-  </head>
-  <body>
-    <h1>Violin Practice Tools</h1>
-    <ul>
-      <li><a href="practice-log/">Practice Log</a>: An app for creating practice routines for musicians, and logging and tracking practice history</li>
-      <li><a href="practice-roulette/">Practice Roulette</a>: A web app for randomly practicing different pieces of music</li>
-      <li><a href="violin-tuner/">Violin Tuner</a>: A web app for tuning violins and other string instruments</li>
-      <li><a href="call-and-response/">Call and Response</a>: A web app for practicing ear training for string instruments - a random short sample of music is played, with the student then trying to play it back</li>
-    </ul>
-    <h1>Luthier Tools</h1>
-    <ul>
-      <li><a href="tap-tones/">Tap Tones</a>: An app for violin makers to find mode 1, 2 and 5 tap tones</li>
-    </ul>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Devine</title>
+    <meta name="description" content="Alex Devine, former ballet dancer, software engineer, and currently a violin maker in training.">
+    <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+    <meta name="theme-color" content="#1d4532">
+    <style>
+        /* ── Colors used throughout the page ─────────────────────────────── */
+        :root {
+            --green: #1d4532; /* the background of the picture, also used for links */
+            --text: #1c2420;
+            --quiet-text: #56605a;
+            --line: #dde2de;
+        }
+
+        /* ── Page: the picture on the left, everything else on the right ─── */
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin: 0;
+            background-color: white;
+            color: var(--text);
+            font: 17px/1.6 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+        /* stays in place while the text next to it scrolls */
+        .picture {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+            object-position: 32% 25%; /* when cropped, keeps the face, hands and violin plate in view */
+            background-color: var(--green);
+        }
+        main {
+            max-width: 720px;
+            padding: clamp(40px, 9vh, 96px) clamp(24px, 6vw, 88px);
+        }
+
+        /* ── Text ────────────────────────────────────────────────────────── */
+        h1, h2 {
+            font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+            font-weight: normal;
+            line-height: 1.1;
+        }
+        h1 {
+            margin: 0;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+        }
+        h2 {
+            margin: 56px 0 8px;
+            font-size: 1.6rem;
+        }
+        p {
+            margin: 20px 0 0;
+        }
+        .tagline {
+            margin-top: 10px;
+            color: var(--quiet-text);
+            font-size: 1.2rem;
+        }
+
+        /* ── Lists of apps: a large link to the app, and a small one to its source ── */
+        .apps {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .apps li {
+            padding: 16px 0 10px;
+        }
+        .apps li + li {
+            border-top: 1px solid var(--line);
+        }
+        .app-link {
+            display: grid;
+            grid-template-columns: 56px 1fr;
+            column-gap: 18px;
+            align-items: center;
+            color: inherit;
+            text-decoration: none;
+        }
+        .apps img {
+            grid-row: span 2; /* next to both the name and the description */
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background-color: #d8d1c0; /* the color of the icons, until they're loaded */
+        }
+        .apps strong {
+            align-self: end;
+            color: var(--green);
+            font-size: 1.1rem;
+        }
+        .apps span {
+            align-self: start;
+            color: var(--quiet-text);
+            font-size: 1rem;
+            line-height: 1.45;
+        }
+        /* below the description, and lined up with it */
+        .source-link {
+            display: inline-block;
+            margin-left: 74px; /* the width of the icon and the gap next to it */
+            padding: 6px 0; /* easier to tap */
+            color: var(--quiet-text);
+            font-size: 0.95rem;
+            text-underline-offset: 3px;
+        }
+        .source-link:hover {
+            color: var(--green);
+        }
+        .app-link:hover strong {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        a:focus-visible {
+            outline: 3px solid var(--green);
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
+
+        /* ── Phones, tablets and narrow windows: the picture above the text ─ */
+        /* the picture is wide, so next to the text it would be cropped too much in a window that isn't clearly wider than tall */
+        @media (max-width: 760px), (max-aspect-ratio: 4/3) {
+            body {
+                display: block;
+            }
+            .picture {
+                position: static;
+                display: block;
+                height: auto;
+                max-height: 60vh;
+                aspect-ratio: 4 / 3; /* the shape of the photo, so all of it is shown if there's enough height */
+            }
+            main {
+                margin: 0 auto;
+                padding-top: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <img class="picture" src="images/alex-scraping-plate-web.jpg" alt="Alex Devine in the workshop">
+
+    <main>
+        <h1>Alex Devine</h1>
+        <p class="tagline">Former software engineer and ballet dancer, currently a violin maker in training.</p>
+        <p>
+            I was previously a software engineer for 25 years, but like the saying goes, never let a good midlife
+            crisis go to waste, so in 2025 I changed careers and started training to be a violin maker at the
+            Violin Making School of America.
+        </p>
+        <p>
+            The apps below are some fun little open source apps I made with Claude Code to fill some needs I had
+            when making violins and as a beginning player. They're all installable web apps, so feel free to try
+            them out, or fork the linked GitHub repos if you want to make your own changes.
+        </p>
+
+        <!-- the icons come from the apps' own projects, so they only show up on the deployed website -->
+        <section>
+            <h2>Violin practice tools</h2>
+            <ul class="apps">
+                <li>
+                    <a class="app-link" href="practice-log/">
+                        <img src="practice-log/images/icon.svg" alt="">
+                        <strong>Practice Log</strong>
+                        <span>An app for creating practice routines for musicians, and logging and tracking practice history</span>
+                    </a>
+                    <a class="source-link" href="https://github.com/adevine/practice-log" aria-label="Source code repo for Practice Log">Source code repo</a>
+                </li>
+                <li>
+                    <a class="app-link" href="practice-roulette/">
+                        <img src="practice-roulette/images/icon.svg" alt="">
+                        <strong>Practice Roulette</strong>
+                        <span>Create a library of old practice pieces and etudes and randomly choose which pieces to practice</span>
+                    </a>
+                    <a class="source-link" href="https://github.com/adevine/practice-roulette" aria-label="Source code repo for Practice Roulette">Source code repo</a>
+                </li>
+                <li>
+                    <a class="app-link" href="violin-tuner/">
+                        <img src="violin-tuner/images/icon.svg" alt="">
+                        <strong>Violin Tuner</strong>
+                        <span>An app for tuning violins and other string instruments (so not just equal temperament!), and includes a metronome and drone</span>
+                    </a>
+                    <a class="source-link" href="https://github.com/adevine/violin-tuner" aria-label="Source code repo for Violin Tuner">Source code repo</a>
+                </li>
+                <li>
+                    <a class="app-link" href="call-and-response/">
+                        <img src="call-and-response/images/icon.svg" alt="">
+                        <strong>Call and Response</strong>
+                        <span>Practice ear training for string instruments - a random short sample of music is played, with the student then trying to play it back</span>
+                    </a>
+                    <a class="source-link" href="https://github.com/adevine/call-and-response" aria-label="Source code repo for Call and Response">Source code repo</a>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Luthier tools</h2>
+            <ul class="apps">
+                <li>
+                    <a class="app-link" href="tap-tones/">
+                        <img src="tap-tones/images/icon.svg" alt="">
+                        <strong>Tap Tones</strong>
+                        <span>An app for violin makers to find mode 1, 2 and 5 tap tones of free plates</span>
+                    </a>
+                    <a class="source-link" href="https://github.com/adevine/tap-tones" aria-label="Source code repo for Tap Tones">Source code repo</a>
+                </li>
+            </ul>
+        </section>
+    </main>
+</body>
 </html>
